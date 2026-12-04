@@ -6,7 +6,7 @@
     <title>Interactive STEM Lab</title>
     <meta name="description" content="Five interactive laboratories for projectile motion, orbits, the ideal gas law, sorting, and search.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#071018">
+    <meta name="theme-color" content="#070709">
     <link rel="canonical" href="https://kgyamebi.github.io/interactive-stem-lab/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Interactive STEM Lab">
@@ -16,123 +16,250 @@
     <meta property="og:image" content="https://kgyamebi.github.io/interactive-stem-lab/assets/og.svg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="/interactive-stem-lab/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1795977646">
-            
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796391952">
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/tutorial.css?v=1796385799">
     </head>
-<body class="site" data-auth="0">
+<body class="site home" data-auth="0">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-    <div class="wrap header-inner">
-        <a class="brand" href="/interactive-stem-lab/">
-            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-                <circle cx="24" cy="24" r="5"></circle>
-                <ellipse cx="24" cy="24" rx="18" ry="7"></ellipse>
-                <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"></ellipse>
-                <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"></ellipse>
-            </svg>
-            <span>STEM Lab</span>
-        </a>
-        <nav class="site-nav" aria-label="Primary">
-            <details class="nav-details">
-                <summary>Labs</summary>
-                <div class="nav-menu">
-                                            <a href="/interactive-stem-lab/simulations/projectile.html">Projectile Motion</a>
-                                            <a href="/interactive-stem-lab/simulations/orbital.html">Orbital Mechanics</a>
-                                            <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
-                                            <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
-                                            <a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a>
+    <div class="wrap">
+        <div class="nav-pill">
+            <a class="brand" href="/interactive-stem-lab/">
+                <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="5"></circle>
+                    <ellipse cx="24" cy="24" rx="18" ry="7"></ellipse>
+                    <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"></ellipse>
+                    <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"></ellipse>
+                </svg>
+                <span>STEM Lab</span>
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <div class="nav-labs">
+                                            <a href="/interactive-stem-lab/simulations/projectile.html">Motion</a>
+                                            <a href="/interactive-stem-lab/simulations/orbital.html">Orbits</a>
+                                            <a href="/interactive-stem-lab/simulations/gas.html">Gas</a>
+                                            <a href="/interactive-stem-lab/simulations/sort.html">Sort</a>
+                                            <a href="/interactive-stem-lab/simulations/search.html">Search</a>
                                     </div>
-            </details>
-                            <a href="/interactive-stem-lab/login.html">Log in</a>
-                <a class="btn btn-primary btn-small" href="/interactive-stem-lab/register.html">Create account</a>
-                    </nav>
+                <details class="nav-details nav-details-compact">
+                    <summary>Labs</summary>
+                    <div class="nav-menu">
+                                                    <a href="/interactive-stem-lab/simulations/projectile.html">Projectile Motion</a>
+                                                    <a href="/interactive-stem-lab/simulations/orbital.html">Orbital Mechanics</a>
+                                                    <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
+                                                    <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
+                                                    <a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a>
+                                            </div>
+                </details>
+                <button class="tour-replay" type="button" id="command-open" aria-haspopup="dialog">
+                    <span>Commands</span>
+                </button>
+                <button class="tour-replay" type="button" id="tour-replay">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M10 6.5v3.8l2.4 1.5"></path></svg>
+                    <span>Tour</span>
+                </button>
+                                    <a class="nav-quiet" href="/interactive-stem-lab/login.html">Log in</a>
+                    <a class="btn btn-primary btn-small" href="/interactive-stem-lab/register.html">Create account</a>
+                            </nav>
+        </div>
     </div>
 </header>
 <main id="main" class="wrap">
         <noscript>
-        <p class="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
+        <p class="noscript">Simulations use JavaScript for animation. This public copy runs the laboratories in the browser.</p>
     </noscript>
-    <section class="hero">
-    <div>
+    <div class="home-stage">
+    <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+    <div class="home-aurora" aria-hidden="true"></div>
+    <section class="hero-center">
         <p class="eyebrow">Five live laboratories</p>
-        <h1>Interactive STEM Lab</h1>
-        <p class="lede">Launch a projectile, drop a planet into orbit, heat a gas, and watch sorting and search algorithms move their data in real time.</p>
+        <h1>The experiment<br><em>answers back.</em></h1>
+        <p class="lede">Change one thing and the model answers. If the formulas are new, start with a spectacle and read the sentence under the picture.</p>
+        <p class="sky-live" id="sky-caption" aria-hidden="true"><span class="sky-dot"></span><span>A shell under gravity</span></p>
         <div class="btn-row">
             <a class="btn btn-primary" href="/interactive-stem-lab/simulations/projectile.html">Start with motion</a>
                             <a class="btn btn-ghost" href="/interactive-stem-lab/register.html">Create a free account</a>
                     </div>
+    </section>
+
+    <section class="launcher" aria-label="Find a laboratory">
+        <div class="launcher-bar">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"></circle><path d="M12.5 12.5 17 17"></path></svg>
+            <label class="sr-only" for="lab-filter">Find a laboratory</label>
+            <input id="lab-filter" type="search" placeholder="Find a laboratory" autocomplete="off" enterkeyhint="search">
+            <kbd aria-hidden="true">/</kbd>
+        </div>
+        <ul class="launcher-list">
+                            <li>
+                    <a href="/interactive-stem-lab/simulations/projectile.html" data-index="1" data-hay="projectile motion physics classical mechanics set the launch angle, muzzle speed, and gravity, then follow a glowing shell along its parabola.">
+                        <span class="lab-mark lab-mark-physics" aria-hidden="true"></span>
+                        <span class="launcher-copy">
+                            <strong>Projectile Motion</strong>
+                            <span>Physics · Classical Mechanics</span>
+                        </span>
+                        <kbd>1</kbd>
+                    </a>
+                </li>
+                            <li>
+                    <a href="/interactive-stem-lab/simulations/orbital.html" data-index="2" data-hay="orbital mechanics astronomy universal gravitation place planets around a star and change the star’s mass to reshape every orbit.">
+                        <span class="lab-mark lab-mark-astro" aria-hidden="true"></span>
+                        <span class="launcher-copy">
+                            <strong>Orbital Mechanics</strong>
+                            <span>Astronomy · Universal Gravitation</span>
+                        </span>
+                        <kbd>2</kbd>
+                    </a>
+                </li>
+                            <li>
+                    <a href="/interactive-stem-lab/simulations/gas.html" data-index="3" data-hay="ideal gas law chemistry kinetic molecular theory warm a chamber of particles and watch them strike the walls harder as temperature rises.">
+                        <span class="lab-mark lab-mark-chem" aria-hidden="true"></span>
+                        <span class="launcher-copy">
+                            <strong>Ideal Gas Law</strong>
+                            <span>Chemistry · Kinetic Molecular Theory</span>
+                        </span>
+                        <kbd>3</kbd>
+                    </a>
+                </li>
+                            <li>
+                    <a href="/interactive-stem-lab/simulations/sort.html" data-index="4" data-hay="sorting visualizer computer science algorithmic complexity step through bubble sort, insertion sort, and quick sort as the bars compare and swap.">
+                        <span class="lab-mark lab-mark-cs" aria-hidden="true"></span>
+                        <span class="launcher-copy">
+                            <strong>Sorting Visualizer</strong>
+                            <span>Computer Science · Algorithmic Complexity</span>
+                        </span>
+                        <kbd>4</kbd>
+                    </a>
+                </li>
+                            <li>
+                    <a href="/interactive-stem-lab/simulations/search.html" data-index="5" data-hay="search visualizer computer science search structures watch linear search scan a row and binary search discard half of the space at a time.">
+                        <span class="lab-mark lab-mark-cs" aria-hidden="true"></span>
+                        <span class="launcher-copy">
+                            <strong>Search Visualizer</strong>
+                            <span>Computer Science · Search Structures</span>
+                        </span>
+                        <kbd>5</kbd>
+                    </a>
+                </li>
+                    </ul>
+        <p id="lab-empty" class="empty launcher-empty" hidden>No laboratory matches that.</p>
+    </section>
+</div>
+
+<section class="fan" aria-label="Preview of each laboratory">
+            <a class="lesson tilt-0" href="/interactive-stem-lab/simulations/projectile.html">
+            <span class="lesson-art"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M18 96h124"></path><path class="arc" pathLength="1" d="M28 96c22-58 58-78 104-78"></path><circle class="shell" r="4"></circle></svg></span>
+            <span class="lesson-copy">
+                <span class="lesson-kicker">Physics</span>
+                <strong>Projectile Motion</strong>
+            </span>
+        </a>
+            <a class="lesson tilt-1" href="/interactive-stem-lab/simulations/orbital.html">
+            <span class="lesson-art"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="7"></circle><ellipse cx="80" cy="60" rx="46" ry="18"></ellipse><ellipse cx="80" cy="60" rx="28" ry="46"></ellipse><g class="orbit-spin"><circle cx="124" cy="60" r="3.5"></circle></g></svg></span>
+            <span class="lesson-copy">
+                <span class="lesson-kicker">Astronomy</span>
+                <strong>Orbital Mechanics</strong>
+            </span>
+        </a>
+            <a class="lesson tilt-2" href="/interactive-stem-lab/simulations/gas.html">
+            <span class="lesson-art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect class="chamber" x="28" y="18" width="104" height="84" rx="8"></rect><circle class="mote" cx="58" cy="46" r="3"></circle><circle class="mote mote-2" cx="92" cy="40" r="3"></circle><circle class="mote mote-3" cx="74" cy="68" r="3"></circle><circle class="mote mote-4" cx="108" cy="72" r="3"></circle><circle class="mote mote-5" cx="48" cy="82" r="3"></circle></svg></span>
+            <span class="lesson-copy">
+                <span class="lesson-kicker">Chemistry</span>
+                <strong>Ideal Gas Law</strong>
+            </span>
+        </a>
+            <a class="lesson tilt-3" href="/interactive-stem-lab/simulations/sort.html">
+            <span class="lesson-art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect class="bar b1" x="28" y="62" width="14" height="36"></rect><rect class="bar b2" x="50" y="40" width="14" height="58"></rect><rect class="bar b3" x="72" y="74" width="14" height="24"></rect><rect class="bar b4" x="94" y="28" width="14" height="70"></rect><rect class="bar b5" x="116" y="52" width="14" height="46"></rect></svg></span>
+            <span class="lesson-copy">
+                <span class="lesson-kicker">Computer Science</span>
+                <strong>Sorting Visualizer</strong>
+            </span>
+        </a>
+            <a class="lesson tilt-4" href="/interactive-stem-lab/simulations/search.html">
+            <span class="lesson-art"><svg viewBox="0 0 160 120" aria-hidden="true"><rect class="bar" x="24" y="70" width="12" height="28"></rect><rect class="bar" x="42" y="58" width="12" height="40"></rect><rect class="bar" x="60" y="46" width="12" height="52"></rect><rect class="bar hit" x="78" y="34" width="12" height="64"></rect><rect class="bar" x="96" y="40" width="12" height="58"></rect><rect class="bar" x="114" y="28" width="12" height="70"></rect></svg></span>
+            <span class="lesson-copy">
+                <span class="lesson-kicker">Computer Science</span>
+                <strong>Search Visualizer</strong>
+            </span>
+        </a>
+    </section>
+
+<section class="proof" aria-label="What the bench includes">
+    <div><strong>5</strong><span>Live laboratories</span></div>
+    <div><strong>60</strong><span>Frames a second on the canvas</span></div>
+    <div><strong>1</strong><span>Bench for presets and run history</span></div>
+    <div><strong>0</strong><span>Account required to try a lab</span></div>
+</section>
+
+<section class="spectacle" aria-labelledby="spectacle-title">
+    <div class="instrument-copy">
+        <h2 id="spectacle-title">Start with a spectacle</h2>
+        <p>No account, and no formulas, required. Each one opens a laboratory and plays a single moment. The precise numbers stay beside the picture.</p>
     </div>
-    <div class="hero-orb" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+    <div class="spectacle-grid">
+        <a class="spectacle-card" href="/interactive-stem-lab/simulations/projectile.html?demo=1">
+            <span class="lesson-kicker">Motion</span>
+            <strong>One throw, two worlds</strong>
+            <span>Earth, then the same throw on the Moon</span>
+        </a>
+        <a class="spectacle-card" href="/interactive-stem-lab/simulations/orbital.html?demo=1">
+            <span class="lesson-kicker">Orbits</span>
+            <strong>Five worlds</strong>
+            <span>Each one misses the star on purpose</span>
+        </a>
+        <a class="spectacle-card" href="/interactive-stem-lab/simulations/gas.html?demo=1">
+            <span class="lesson-kicker">Gas</span>
+            <strong>Cold, then hot</strong>
+            <span>The same particles, suddenly faster</span>
+        </a>
+        <a class="spectacle-card" href="/interactive-stem-lab/simulations/sort.html?demo=1">
+            <span class="lesson-kicker">Sort</span>
+            <strong>Order appears</strong>
+            <span>Bars walk into place, the way a contact list does</span>
+        </a>
+        <a class="spectacle-card" href="/interactive-stem-lab/simulations/search.html?demo=1">
+            <span class="lesson-kicker">Search</span>
+            <strong>Half the row, gone</strong>
+            <span>Find one value without reading every cell</span>
+        </a>
     </div>
 </section>
-<section class="feature-row" aria-label="What you can do">
-    <article>
-        <h2>Guest preview</h2>
-        <p>Every simulation runs without an account. Signing in adds saved setups and a history of runs.</p>
-    </article>
-    <article>
-        <h2>Live readouts</h2>
-        <p>Time of flight, orbital speed, wall pressure, comparisons, and search steps update while you work.</p>
-    </article>
-    <article>
-        <h2>Your bench</h2>
-        <p>Students keep their own presets. Administrators can review membership and lab-wide activity.</p>
-    </article>
-</section>
-<section aria-labelledby="labs-heading">
-    <div class="section-head">
-        <h2 id="labs-heading">Choose a laboratory</h2>
+
+<section class="seen" aria-labelledby="seen-title">
+    <div class="instrument-copy">
+        <h2 id="seen-title">What this device has noticed</h2>
+        <p>Kept in this browser only. A Show me is enough to leave a mark.</p>
     </div>
-    <div class="card-grid">
-                    <article class="card">
-                <p class="badges">
-                    <span class="badge badge-physics">Physics</span>
-                    <span class="badge badge-quiet">Classical Mechanics</span>
-                </p>
-                <h3><a href="/interactive-stem-lab/simulations/projectile.html">Projectile Motion</a></h3>
-                <p>Set the launch angle, muzzle speed, and gravity, then follow a glowing shell along its parabola.</p>
-                <a class="text-link" href="/interactive-stem-lab/simulations/projectile.html">Open lab</a>
-            </article>
-                    <article class="card">
-                <p class="badges">
-                    <span class="badge badge-astro">Astronomy</span>
-                    <span class="badge badge-quiet">Universal Gravitation</span>
-                </p>
-                <h3><a href="/interactive-stem-lab/simulations/orbital.html">Orbital Mechanics</a></h3>
-                <p>Place planets around a star and change the star’s mass to reshape every orbit.</p>
-                <a class="text-link" href="/interactive-stem-lab/simulations/orbital.html">Open lab</a>
-            </article>
-                    <article class="card">
-                <p class="badges">
-                    <span class="badge badge-chem">Chemistry</span>
-                    <span class="badge badge-quiet">Kinetic Molecular Theory</span>
-                </p>
-                <h3><a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a></h3>
-                <p>Warm a chamber of particles and watch them strike the walls harder as temperature rises.</p>
-                <a class="text-link" href="/interactive-stem-lab/simulations/gas.html">Open lab</a>
-            </article>
-                    <article class="card">
-                <p class="badges">
-                    <span class="badge badge-cs">Computer Science</span>
-                    <span class="badge badge-quiet">Algorithmic Complexity</span>
-                </p>
-                <h3><a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a></h3>
-                <p>Step through bubble sort, insertion sort, and quick sort as the bars compare and swap.</p>
-                <a class="text-link" href="/interactive-stem-lab/simulations/sort.html">Open lab</a>
-            </article>
-                    <article class="card">
-                <p class="badges">
-                    <span class="badge badge-cs">Computer Science</span>
-                    <span class="badge badge-quiet">Search Structures</span>
-                </p>
-                <h3><a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a></h3>
-                <p>Watch linear search scan a row and binary search discard half of the space at a time.</p>
-                <a class="text-link" href="/interactive-stem-lab/simulations/search.html">Open lab</a>
-            </article>
-            </div>
+    <ul class="seen-log" id="seen-log">
+        <li class="empty">Nothing yet. Open any laboratory and press Show me.</li>
+    </ul>
+</section>
+
+<section class="seen" aria-labelledby="mission-title">
+    <div class="instrument-copy">
+        <h2 id="mission-title">Missions this browser has finished</h2>
+        <p id="mission-count">Each laboratory holds three. They stay on this device until you clear its storage.</p>
+    </div>
+</section>
+
+<section class="instrument">
+    <div class="instrument-copy">
+        <h2>A bench, not a slideshow.</h2>
+        <p>Each laboratory is a model you can disturb. The readout beside it is the same quantity the picture is drawing, so the picture and the number cannot drift apart.</p>
+    </div>
+    <div class="instrument-grid">
+        <article>
+            <h3>Change one variable</h3>
+            <p>Angle, star mass, temperature, or the algorithm. Everything else on the bench stays still so you can see what that one change did.</p>
+        </article>
+        <article>
+            <h3>Watch the model</h3>
+            <p>A parabola, an orbit, a chamber of particles, or a row of bars. Color means a specific action: comparing, swapping, eliminating, or found.</p>
+        </article>
+        <article>
+            <h3>Keep the setup</h3>
+            <p>Sign in when you want the sliders back tomorrow. Guests can run every laboratory without an account.</p>
+        </article>
+    </div>
 </section>
 </main>
 <footer class="site-footer">
@@ -146,7 +273,32 @@
     </div>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-    
-<script src="/interactive-stem-lab/assets/js/core.js?v=1795977357" defer></script>
+    <aside class="consent" id="consent" aria-labelledby="consent-title">
+        <form id="consent-form" method="post" action="/interactive-stem-lab/api/consent.html">
+            <div class="consent-copy">
+                <h2 id="consent-title">Cookies and privacy</h2>
+                <p>Necessary cookies keep you signed in and protect forms. Preferences and analytics stay off unless you allow them. This build does not load third-party trackers.</p>
+            </div>
+            <div class="consent-actions">
+                <button class="btn btn-primary" type="submit" name="choice" value="all">Accept all</button>
+                <button class="btn btn-ghost" type="submit" name="choice" value="necessary">Necessary only</button>
+            </div>
+            <details class="consent-custom">
+                <summary>Customize</summary>
+                <fieldset>
+                    <legend class="sr-only">Optional cookies</legend>
+                    <label class="check"><input type="checkbox" name="preferences" value="1"> Remember lab display preferences</label>
+                    <label class="check"><input type="checkbox" name="analytics" value="1"> Allow anonymous usage metrics</label>
+                    <button class="btn btn-ghost" type="submit" name="choice" value="custom">Save choices</button>
+                </fieldset>
+            </details>
+        </form>
+    </aside>
+<script src="/interactive-stem-lab/assets/js/core.js?v=1796389782" defer></script>
+<script src="/interactive-stem-lab/assets/js/motion.js?v=1796386854" defer></script>
+<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796391520" defer></script>
+            <script src="/interactive-stem-lab/assets/js/sky.js?v=1796387069" defer></script>
+                <script src="/interactive-stem-lab/assets/js/home.js?v=1796390984" defer></script>
+    <script src="/interactive-stem-lab/assets/js/tutorial.js?v=1796389482" defer></script>
 </body>
 </html>

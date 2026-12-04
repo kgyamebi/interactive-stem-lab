@@ -6,7 +6,7 @@
     <title>Projectile Motion · Interactive STEM Lab</title>
     <meta name="description" content="Set the launch angle, muzzle speed, and gravity, then follow a glowing shell along its parabola.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#071018">
+    <meta name="theme-color" content="#070709">
     <link rel="canonical" href="https://kgyamebi.github.io/interactive-stem-lab/simulations/projectile.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Interactive STEM Lab">
@@ -16,41 +16,57 @@
     <meta property="og:image" content="https://kgyamebi.github.io/interactive-stem-lab/assets/og.svg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="/interactive-stem-lab/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1795977646">
-            
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796391952">
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/tutorial.css?v=1796385799">
     </head>
 <body class="site page-lab" data-auth="0" data-lab="projectile">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-    <div class="wrap header-inner">
-        <a class="brand" href="/interactive-stem-lab/">
-            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-                <circle cx="24" cy="24" r="5"></circle>
-                <ellipse cx="24" cy="24" rx="18" ry="7"></ellipse>
-                <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"></ellipse>
-                <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"></ellipse>
-            </svg>
-            <span>STEM Lab</span>
-        </a>
-        <nav class="site-nav" aria-label="Primary">
-            <details class="nav-details">
-                <summary>Labs</summary>
-                <div class="nav-menu">
-                                            <a href="/interactive-stem-lab/simulations/projectile.html" aria-current="page">Projectile Motion</a>
-                                            <a href="/interactive-stem-lab/simulations/orbital.html">Orbital Mechanics</a>
-                                            <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
-                                            <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
-                                            <a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a>
+    <div class="wrap">
+        <div class="nav-pill">
+            <a class="brand" href="/interactive-stem-lab/">
+                <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="5"></circle>
+                    <ellipse cx="24" cy="24" rx="18" ry="7"></ellipse>
+                    <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"></ellipse>
+                    <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"></ellipse>
+                </svg>
+                <span>STEM Lab</span>
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <div class="nav-labs">
+                                            <a href="/interactive-stem-lab/simulations/projectile.html" aria-current="page">Motion</a>
+                                            <a href="/interactive-stem-lab/simulations/orbital.html">Orbits</a>
+                                            <a href="/interactive-stem-lab/simulations/gas.html">Gas</a>
+                                            <a href="/interactive-stem-lab/simulations/sort.html">Sort</a>
+                                            <a href="/interactive-stem-lab/simulations/search.html">Search</a>
                                     </div>
-            </details>
-                            <a href="/interactive-stem-lab/login.html">Log in</a>
-                <a class="btn btn-primary btn-small" href="/interactive-stem-lab/register.html">Create account</a>
-                    </nav>
+                <details class="nav-details nav-details-compact">
+                    <summary>Labs</summary>
+                    <div class="nav-menu">
+                                                    <a href="/interactive-stem-lab/simulations/projectile.html" aria-current="page">Projectile Motion</a>
+                                                    <a href="/interactive-stem-lab/simulations/orbital.html">Orbital Mechanics</a>
+                                                    <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
+                                                    <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
+                                                    <a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a>
+                                            </div>
+                </details>
+                <button class="tour-replay" type="button" id="command-open" aria-haspopup="dialog">
+                    <span>Commands</span>
+                </button>
+                <button class="tour-replay" type="button" id="tour-replay">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M10 6.5v3.8l2.4 1.5"></path></svg>
+                    <span>Tour</span>
+                </button>
+                                    <a class="nav-quiet" href="/interactive-stem-lab/login.html">Log in</a>
+                    <a class="btn btn-primary btn-small" href="/interactive-stem-lab/register.html">Create account</a>
+                            </nav>
+        </div>
     </div>
 </header>
 <main id="main" class="wrap">
         <noscript>
-        <p class="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
+        <p class="noscript">Simulations use JavaScript for animation. This public copy runs the laboratories in the browser.</p>
     </noscript>
     <article class="lab-page">
     <header class="lab-head">
@@ -70,26 +86,61 @@
             <ul class="legend" aria-label="Scene legend">
                 <li><span class="swatch swatch-compare"></span> Predicted path</li>
                 <li><span class="swatch swatch-check"></span> Flown path</li>
+                <li><span class="swatch swatch-pivot"></span> Previous flight</li>
                 <li><span class="swatch swatch-found"></span> Shell</li>
             </ul>
+            <section class="wonder" aria-label="In plain words">
+    <div class="wonder-bar">
+        <p class="wonder-kicker">In plain words</p>
+        <span class="wonder-actions">
+            <button class="btn btn-ghost btn-small" type="button" id="copy-link">Copy link</button>
+            <button class="btn btn-primary btn-small" type="button" id="show-me">Show me</button>
+        </span>
+    </div>
+    <p class="wonder-plain" id="plain">Drag the sky to aim, or press Show me. One throw on Earth, then the same throw on the Moon.</p>
+    <p class="wonder-why">The same idea aims a ball, a fountain, or a firework.</p>
+    <div class="field" id="field">
+        <div class="wonder-bar">
+            <p class="wonder-kicker">Field notes</p>
+            <span class="wonder-actions">
+                <button class="btn btn-ghost btn-small" type="button" id="pin-result">Pin</button>
+                <button class="btn btn-ghost btn-small" type="button" id="download-report">Report</button>
+            </span>
+        </div>
+        <label for="predict">Predict before you run</label>
+        <input id="predict" type="number" step="any" inputmode="decimal">
+        <p class="hint" id="predict-hint"></p>
+        <p class="field-score" id="predict-score">The difference appears after the run.</p>
+        <p class="field-pin" id="pin-readout">Nothing pinned yet. Finish a run, then pin it to measure the next one against it.</p>
+        <p class="field-sense" id="sensitivity"></p>
+        <ol class="missions" id="missions"></ol>
+    </div>
+    <div class="trials">
+        <div class="wonder-bar">
+            <p class="wonder-kicker">Trials</p>
+            <button class="btn btn-ghost btn-small" type="button" id="copy-trials">Copy trials</button>
+        </div>
+        <ol class="trial-log" id="trial-log"></ol>
+    </div>
+</section>
         </div>
         <aside class="panel" aria-label="Projectile controls">
             <div class="control">
-                <div class="control-label"><label for="angle">Launch angle</label><output id="angle-out" for="angle">55</output><span>°</span></div>
-                <input id="angle" type="range" min="0" max="90" step="1" value="55">
+                <div class="control-label"><label for="angle">Launch angle</label><output id="angle-out" for="angle">55.00</output><span>°</span></div>
+                <input id="angle" type="range" min="0" max="90" step="0.01" value="55">
             </div>
             <div class="control">
-                <div class="control-label"><label for="velocity">Initial velocity</label><output id="velocity-out" for="velocity">28</output><span>m/s</span></div>
-                <input id="velocity" type="range" min="5" max="120" step="1" value="28">
+                <div class="control-label"><label for="velocity">Initial velocity</label><output id="velocity-out" for="velocity">28.00</output><span>m/s</span></div>
+                <input id="velocity" type="range" min="5" max="120" step="0.01" value="28">
             </div>
             <div class="control">
-                <div class="control-label"><label for="gravity">Gravity</label><output id="gravity-out" for="gravity">9.81</output><span>m/s²</span></div>
-                <input id="gravity" type="range" min="0.5" max="25" step="0.01" value="9.81">
+                <div class="control-label"><label for="gravity">Gravity</label><output id="gravity-out" for="gravity">9.80665</output><span>m/s²</span></div>
+                <input id="gravity" type="range" min="0.5" max="25" step="0.00001" value="9.80665">
             </div>
             <div class="chip-row" role="group" aria-label="Gravity presets">
-                <button type="button" class="chip" data-gravity="9.81">Earth</button>
+                <button type="button" class="chip" data-gravity="9.80665">Earth</button>
                 <button type="button" class="chip" data-gravity="1.62">Moon</button>
-                <button type="button" class="chip" data-gravity="3.72">Mars</button>
+                <button type="button" class="chip" data-gravity="3.71">Mars</button>
                 <button type="button" class="chip" data-gravity="24.79">Jupiter</button>
             </div>
             <div class="btn-row">
@@ -102,7 +153,7 @@
                 <div><dt>Distance</dt><dd id="stat-range">0.00 m</dd></div>
                 <div><dt>Status</dt><dd id="stat-status">Ready</dd></div>
             </dl>
-            <p class="formula">t = 2 v sinθ / g &nbsp;·&nbsp; h = v² sin²θ / 2g &nbsp;·&nbsp; R = v² sin(2θ) / g</p>
+            <p class="formula">t = 2 v sinθ / g &nbsp;·&nbsp; h = v² sin²θ / 2g &nbsp;·&nbsp; R = v² sin(2θ) / g. Vacuum, flat ground, constant g. Earth uses standard gravity, 9.80665 m/s². The figures are that closed form, to a micrometre and a microsecond.</p>
             <section class="preset-box" aria-labelledby="preset-heading">
     <h2 id="preset-heading">Bench notes</h2>
     <p class="hint">Sign in to store presets and run history.</p>
@@ -117,9 +168,9 @@
             <details class="how">
                 <summary>How to use this lab</summary>
                 <ol>
-                    <li>Move the sliders, or pick a planet’s gravity.</li>
-                    <li>Press Launch and watch the shell follow the predicted arc.</li>
-                    <li>Sign in to save the setup or log the calculated flight.</li>
+                    <li>Drag the sky to aim the cannon, or move the sliders.</li>
+                    <li>Press Launch or Space. The readouts follow the shell, then settle on the full flight.</li>
+                    <li>Fire again to compare the new arc with the violet trail of the last one.</li>
                 </ol>
             </details>
         </aside>
@@ -138,8 +189,31 @@
     </div>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-    
-<script src="/interactive-stem-lab/assets/js/core.js?v=1795977357" defer></script>
-            <script src="/interactive-stem-lab/assets/js/sim-projectile.js?v=1795978358" defer></script>
-    </body>
+    <aside class="consent" id="consent" aria-labelledby="consent-title">
+        <form id="consent-form" method="post" action="/interactive-stem-lab/api/consent.html">
+            <div class="consent-copy">
+                <h2 id="consent-title">Cookies and privacy</h2>
+                <p>Necessary cookies keep you signed in and protect forms. Preferences and analytics stay off unless you allow them. This build does not load third-party trackers.</p>
+            </div>
+            <div class="consent-actions">
+                <button class="btn btn-primary" type="submit" name="choice" value="all">Accept all</button>
+                <button class="btn btn-ghost" type="submit" name="choice" value="necessary">Necessary only</button>
+            </div>
+            <details class="consent-custom">
+                <summary>Customize</summary>
+                <fieldset>
+                    <legend class="sr-only">Optional cookies</legend>
+                    <label class="check"><input type="checkbox" name="preferences" value="1"> Remember lab display preferences</label>
+                    <label class="check"><input type="checkbox" name="analytics" value="1"> Allow anonymous usage metrics</label>
+                    <button class="btn btn-ghost" type="submit" name="choice" value="custom">Save choices</button>
+                </fieldset>
+            </details>
+        </form>
+    </aside>
+<script src="/interactive-stem-lab/assets/js/core.js?v=1796389782" defer></script>
+<script src="/interactive-stem-lab/assets/js/motion.js?v=1796386854" defer></script>
+<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796391520" defer></script>
+            <script src="/interactive-stem-lab/assets/js/sim-projectile.js?v=1796391522" defer></script>
+    <script src="/interactive-stem-lab/assets/js/tutorial.js?v=1796389482" defer></script>
+</body>
 </html>
