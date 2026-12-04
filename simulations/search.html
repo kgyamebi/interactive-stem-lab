@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Visualizer · Interactive STEM Lab</title>
+    <meta name="description" content="Watch linear search scan a row and binary search discard half of the space at a time.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#071018">
+    <link rel="canonical" href="https://kgyamebi.github.io/interactive-stem-lab/simulations/search.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Interactive STEM Lab">
+    <meta property="og:title" content="Search Visualizer · Interactive STEM Lab">
+    <meta property="og:description" content="Watch linear search scan a row and binary search discard half of the space at a time.">
+    <meta property="og:url" content="https://kgyamebi.github.io/interactive-stem-lab/simulations/search.html">
+    <meta property="og:image" content="https://kgyamebi.github.io/interactive-stem-lab/assets/og.svg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/interactive-stem-lab/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1795977646">
+            
+    </head>
+<body class="site page-lab" data-auth="0" data-lab="search">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="/interactive-stem-lab/">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="5"></circle>
+                <ellipse cx="24" cy="24" rx="18" ry="7"></ellipse>
+                <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"></ellipse>
+                <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"></ellipse>
+            </svg>
+            <span>STEM Lab</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+            <details class="nav-details">
+                <summary>Labs</summary>
+                <div class="nav-menu">
+                                            <a href="/interactive-stem-lab/simulations/projectile.html">Projectile Motion</a>
+                                            <a href="/interactive-stem-lab/simulations/orbital.html">Orbital Mechanics</a>
+                                            <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
+                                            <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
+                                            <a href="/interactive-stem-lab/simulations/search.html" aria-current="page">Search Visualizer</a>
+                                    </div>
+            </details>
+                            <a href="/interactive-stem-lab/login.html">Log in</a>
+                <a class="btn btn-primary btn-small" href="/interactive-stem-lab/register.html">Create account</a>
+                    </nav>
+    </div>
+</header>
+<main id="main" class="wrap">
+        <noscript>
+        <p class="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
+    </noscript>
+    <article class="lab-page">
+    <header class="lab-head">
+        <p class="badges">
+            <span class="badge badge-cs">Computer Science</span>
+            <span class="badge badge-quiet">Search Structures</span>
+        </p>
+        <h1>Search Visualizer</h1>
+        <p class="lede">Linear search checks every cell. Binary search needs a sorted row and throws away half of the remaining cells after each probe. Amber is the cell being checked, dim bars are eliminated, and green is a match.</p>
+    </header>
+        <p class="preview-banner">Guest preview. The simulation runs in your browser. <a href="/interactive-stem-lab/login.html?next=%2Fsimulations%2Fsearch.html">Sign in</a> to save a preset or log a run.</p>
+    <div class="lab-grid">
+        <div class="stage-column">
+            <div class="stage">
+                <canvas id="stage" width="960" height="540" role="img" aria-label="Bar chart of the search space. Start a search to highlight the cells being checked."></canvas>
+            </div>
+            <ul class="legend" aria-label="Search colors">
+                <li><span class="swatch swatch-idle"></span> Still possible</li>
+                <li><span class="swatch swatch-compare"></span> Checking</li>
+                <li><span class="swatch swatch-eliminated"></span> Eliminated</li>
+                <li><span class="swatch swatch-found"></span> Found</li>
+            </ul>
+        </div>
+        <aside class="panel" aria-label="Search controls">
+            <div class="control">
+                <label for="algorithm">Algorithm</label>
+                <select id="algorithm">
+                    <option value="linear">Linear search · O(n)</option>
+                    <option value="binary" selected>Binary search · O(log n)</option>
+                </select>
+            </div>
+            <div class="control">
+                <label for="target">Target value</label>
+                <input id="target" type="number" min="0" max="999" step="1" value="24">
+            </div>
+            <div class="control">
+                <div class="control-label"><label for="size">Array size</label><output id="size-out" for="size">21</output></div>
+                <input id="size" type="range" min="5" max="48" step="1" value="21">
+            </div>
+            <div class="control">
+                <div class="control-label"><label for="speed">Animation speed</label><output id="speed-out" for="speed">55</output></div>
+                <input id="speed" type="range" min="1" max="100" step="1" value="55">
+            </div>
+            <label class="check"><input id="shuffle-order" type="checkbox"> Shuffle the row (linear search only)</label>
+            <div class="btn-row">
+                <button class="btn btn-primary" type="button" id="start">Start</button>
+                <button class="btn btn-ghost" type="button" id="pause">Pause</button>
+                <button class="btn btn-ghost" type="button" id="step">Step</button>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-ghost" type="button" id="new-array">New array</button>
+            </div>
+            <dl class="readouts">
+                <div><dt>Checks</dt><dd id="stat-steps">0</dd></div>
+                <div><dt>Target</dt><dd id="stat-target">24</dd></div>
+                <div><dt>Status</dt><dd id="stat-status">Ready</dd></div>
+            </dl>
+            <p class="hint">Click a bar to use its value as the target. A number that is not in the row shows a full miss.</p>
+            <section class="preset-box" aria-labelledby="preset-heading">
+    <h2 id="preset-heading">Bench notes</h2>
+    <p class="hint">Sign in to store presets and run history.</p>
+    <label for="preset-name">Preset name</label>
+    <input id="preset-name" name="preset_name" type="text" maxlength="60" placeholder="Lab bench A" disabled>
+    <div class="btn-row">
+        <button class="btn btn-primary" type="button" id="save-preset" disabled>Save preset</button>
+        <button class="btn btn-ghost" type="button" id="log-run" disabled>Log run</button>
+    </div>
+    <ul id="preset-list" class="preset-list" aria-live="polite"></ul>
+</section>
+            <details class="how">
+                <summary>How to use this lab</summary>
+                <ol>
+                    <li>Choose linear or binary search and set a target.</li>
+                    <li>Binary search sorts the row first, then probes the midpoint.</li>
+                    <li>Compare the check count with a linear scan of the same row.</li>
+                </ol>
+            </details>
+        </aside>
+    </div>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+</article>
+</main>
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <p>Interactive STEM Lab · 2026</p>
+        <nav aria-label="Legal">
+            <a href="/interactive-stem-lab/privacy.html">Privacy</a>
+            <a href="/interactive-stem-lab/terms.html">Terms</a>
+            <a href="/interactive-stem-lab/health.html">Status</a>
+        </nav>
+    </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    
+<script src="/interactive-stem-lab/assets/js/core.js?v=1795977357" defer></script>
+            <script src="/interactive-stem-lab/assets/js/bars.js?v=1795977364" defer></script>
+                <script src="/interactive-stem-lab/assets/js/sim-search.js?v=1795977890" defer></script>
+    </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy policy · Interactive STEM Lab</title>
+    <meta name="description" content="How Interactive STEM Lab handles accounts, cookies, presets, and run history.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#071018">
+    <link rel="canonical" href="https://kgyamebi.github.io/interactive-stem-lab/privacy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Interactive STEM Lab">
+    <meta property="og:title" content="Privacy policy · Interactive STEM Lab">
+    <meta property="og:description" content="How Interactive STEM Lab handles accounts, cookies, presets, and run history.">
+    <meta property="og:url" content="https://kgyamebi.github.io/interactive-stem-lab/privacy.html">
+    <meta property="og:image" content="https://kgyamebi.github.io/interactive-stem-lab/assets/og.svg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/interactive-stem-lab/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1795977646">
+            
+    </head>
+<body class="site" data-auth="0">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="/interactive-stem-lab/">
+            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="5"></circle>
+                <ellipse cx="24" cy="24" rx="18" ry="7"></ellipse>
+                <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"></ellipse>
+                <ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"></ellipse>
+            </svg>
+            <span>STEM Lab</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+            <details class="nav-details">
+                <summary>Labs</summary>
+                <div class="nav-menu">
+                                            <a href="/interactive-stem-lab/simulations/projectile.html">Projectile Motion</a>
+                                            <a href="/interactive-stem-lab/simulations/orbital.html">Orbital Mechanics</a>
+                                            <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
+                                            <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
+                                            <a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a>
+                                    </div>
+            </details>
+                            <a href="/interactive-stem-lab/login.html">Log in</a>
+                <a class="btn btn-primary btn-small" href="/interactive-stem-lab/register.html">Create account</a>
+                    </nav>
+    </div>
+</header>
+<main id="main" class="wrap">
+        <noscript>
+        <p class="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
+    </noscript>
+    <article class="prose">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy policy</h1>
+    <p>Interactive STEM Lab stores only what it needs to run accounts, save laboratory presets, and keep a history of simulation runs. This policy describes that data for GDPR and CCPA-style requests.</p>
+    <h2>Who we are</h2>
+    <p>The operator of this installation is responsible for the accounts created on it. The security contact published in <span class="mono">/.well-known/security.txt</span> is the place to send privacy and security requests.</p>
+    <h2>Data we collect</h2>
+    <ul>
+        <li>Account data: display name, username, email address, password hash, role, and last login time.</li>
+        <li>Laboratory data: presets and run logs you choose to save, including the controls and calculated results.</li>
+        <li>Session data: a random session id stored in an HTTP-only cookie, plus a form-protection token.</li>
+        <li>Consent data: your cookie choice, tied to a random subject key and, when you are signed in, your account.</li>
+        <li>Operational data: sampled request timing, login-attempt counters, and structured logs. Logs store a hash of an email on a failed login, not the password.</li>
+    </ul>
+    <h2>Cookies</h2>
+    <ul>
+        <li><strong>Necessary.</strong> Session cookie <span class="mono">stem_sid</span>, the consent marker, and the signed subject key used to store your choice. The lab cannot sign you in or protect forms without these.</li>
+        <li><strong>Preferences.</strong> Used only if you opt in. This build stores that choice so a future display preference can stay off until you allow it.</li>
+        <li><strong>Analytics.</strong> Used only if you opt in. This build does not load third-party analytics scripts. The preference is recorded so optional metrics stay disabled until you allow them.</li>
+    </ul>
+    <h2>Why we use it</h2>
+    <p>Account and laboratory data are processed to provide the service you asked for. Security logs and login throttling protect accounts. Sampled timing data helps operators see slow pages. We do not sell personal information.</p>
+    <h2>How long we keep it</h2>
+    <p>Presets and runs stay until you delete them or your account is removed. Login attempts and throttle events are pruned after about two days. Request timing samples are pruned after about 14 days. Application logs should be rotated by the server operator.</p>
+    <h2>Your choices</h2>
+    <p>You can use every simulation as a guest. You can update your display name and password from your profile, delete presets from the dashboard, and change cookie choices by clearing the consent cookie and choosing again. To request access, correction, or deletion of an account, contact the operator. California residents can request access or deletion of personal information the installation holds; we do not sell or share it for cross-context advertising.</p>
+    <h2>Security</h2>
+    <p>Passwords are stored with PHP’s <span class="mono">password_hash</span>. Database queries use prepared statements. Sessions are marked HTTP-only. Production installs should terminate TLS and set <span class="mono">ENFORCE_HTTPS=true</span>.</p>
+</article>
+</main>
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <p>Interactive STEM Lab · 2026</p>
+        <nav aria-label="Legal">
+            <a href="/interactive-stem-lab/privacy.html" aria-current="page">Privacy</a>
+            <a href="/interactive-stem-lab/terms.html">Terms</a>
+            <a href="/interactive-stem-lab/health.html">Status</a>
+        </nav>
+    </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    
+<script src="/interactive-stem-lab/assets/js/core.js?v=1795977357" defer></script>
+</body>
+</html>
