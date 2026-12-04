@@ -297,6 +297,17 @@
         if (!form) {
             return;
         }
+        try {
+            if (window.localStorage && localStorage.getItem("stem_lab_public_consent")) {
+                var saved = document.getElementById("consent");
+                if (saved) {
+                    saved.remove();
+                }
+                return;
+            }
+        } catch (error) {
+            /* storage can be blocked; the banner still works for this page */
+        }
         form.addEventListener("submit", function (event) {
             if (!window.fetch) {
                 return;
@@ -306,18 +317,23 @@
             if (event.submitter && event.submitter.name) {
                 data.set(event.submitter.name, event.submitter.value);
             }
+            function finish() {
+                try {
+                    if (window.localStorage) {
+                        localStorage.setItem("stem_lab_public_consent", "1");
+                    }
+                } catch (error) {
+                    /* this page still closes the banner */
+                }
+                var banner = document.getElementById("consent");
+                if (banner) {
+                    banner.remove();
+                }
+            }
             StemLab.api("/api/consent.php", { method: "POST", body: data }).then(function () {
-                var banner = document.getElementById("consent");
-                if (banner) {
-                    banner.remove();
-                }
+                finish();
                 StemLab.toast("Consent saved.");
-            }).catch(function () {
-                var banner = document.getElementById("consent");
-                if (banner) {
-                    banner.remove();
-                }
-            });
+            }).catch(finish);
         });
     }
 
