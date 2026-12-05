@@ -16,12 +16,12 @@
     <meta property="og:image" content="https://kgyamebi.github.io/interactive-stem-lab/assets/og.svg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="/interactive-stem-lab/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796478194">
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796505495">
     <link rel="stylesheet" href="/interactive-stem-lab/assets/css/tutorial.css?v=1796385799">
-            <meta name="csrf-token" content="48937f40bf763cd17559a4a8b9b2380387089afd16703632ee72354bffde91c3">
+            <meta name="csrf-token" content="021e978394f483068c191d3ae57835cb7a6f932aac7e2fa60460e2d64749b018">
     </head>
 <body class="site home" data-auth="0">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-header">
     <div class="wrap">
         <div class="nav-pill">
@@ -34,66 +34,70 @@
                 </svg>
                 <span>STEM Lab</span>
             </a>
-            <nav class="site-nav" aria-label="Primary">
+            <nav class="site-nav" aria-label="Primary" data-i18n-aria="navPrimary">
                 <div class="nav-labs">
-                                            <a href="/interactive-stem-lab/simulations/projectile.html">Motion</a>
-                                            <a href="/interactive-stem-lab/simulations/orbital.html">Orbits</a>
-                                            <a href="/interactive-stem-lab/simulations/gas.html">Gas</a>
-                                            <a href="/interactive-stem-lab/simulations/sort.html">Sort</a>
-                                            <a href="/interactive-stem-lab/simulations/search.html">Search</a>
-                                        <a href="/interactive-stem-lab/course.html">Course</a>
+                                            <a href="/interactive-stem-lab/simulations/projectile.html" data-i18n="navMotion">Motion</a>
+                                            <a href="/interactive-stem-lab/simulations/orbital.html" data-i18n="navOrbits">Orbits</a>
+                                            <a href="/interactive-stem-lab/simulations/gas.html" data-i18n="navGas">Gas</a>
+                                            <a href="/interactive-stem-lab/simulations/sort.html" data-i18n="navSort">Sort</a>
+                                            <a href="/interactive-stem-lab/simulations/search.html" data-i18n="navSearch">Search</a>
+                                        <a href="/interactive-stem-lab/course.html" data-i18n="course">Course</a>
                 </div>
                 <details class="nav-details nav-details-compact">
-                    <summary>Labs</summary>
+                    <summary data-i18n="labs">Labs</summary>
                     <div class="nav-menu">
                                                     <a href="/interactive-stem-lab/simulations/projectile.html">Projectile Motion</a>
                                                     <a href="/interactive-stem-lab/simulations/orbital.html">Orbital Mechanics</a>
                                                     <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
                                                     <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
                                                     <a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a>
-                                                <a href="/interactive-stem-lab/course.html">Mechanics course</a>
+                                                <a href="/interactive-stem-lab/course.html" data-i18n="mechanicsCourse">Mechanics course</a>
                     </div>
                 </details>
-                <div class="door-switch" role="group" aria-label="How much detail">
-                    <button class="door-btn" type="button" id="door-play" aria-pressed="false">Play</button>
-                    <button class="door-btn" type="button" id="door-course" aria-pressed="true">Course</button>
+                <div class="door-switch" role="group" aria-label="How much detail" data-i18n-aria="doorGroup">
+                    <button class="door-btn" type="button" id="door-play" aria-pressed="false" data-i18n="play">Play</button>
+                    <button class="door-btn" type="button" id="door-course" aria-pressed="true" data-i18n="doorCourse">Course</button>
                 </div>
+                <button class="tour-replay" type="button" id="access-open" aria-haspopup="dialog" aria-controls="access-dialog" aria-keyshortcuts="Alt+A">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.2"></circle><path d="M10 2.6v2M10 15.4v2M2.6 10h2M15.4 10h2M4.8 4.8l1.4 1.4M13.8 13.8l1.4 1.4M15.2 4.8l-1.4 1.4M6.2 13.8l-1.4 1.4"></path></svg>
+                    <span data-i18n="access">Access</span>
+                </button>
                 <button class="tour-replay" type="button" id="command-open" aria-haspopup="dialog">
-                    <span>Commands</span>
+                    <span data-i18n="commands">Commands</span>
                 </button>
                 <button class="tour-replay" type="button" id="tour-replay">
                     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="M10 6.5v3.8l2.4 1.5"></path></svg>
-                    <span>Tour</span>
+                    <span data-i18n="tour">Tour</span>
                 </button>
-                                    <a class="nav-quiet" href="/interactive-stem-lab/login.html">Log in</a>
-                    <a class="btn btn-primary btn-small" href="/interactive-stem-lab/register.html">Create account</a>
+                                    <a class="nav-quiet" href="/interactive-stem-lab/login.html" data-i18n="login">Log in</a>
+                    <a class="btn btn-primary btn-small" href="/interactive-stem-lab/register.html" data-i18n="createAccount">Create account</a>
                             </nav>
         </div>
     </div>
 </header>
 <main id="main" class="wrap">
         <noscript>
-        <p class="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
+        <p class="noscript" data-i18n="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
     </noscript>
     <div class="home-stage">
     <canvas id="sky" class="sky" aria-hidden="true"></canvas>
     <div class="home-aurora" aria-hidden="true"></div>
     <section class="hero-center">
-        <p class="eyebrow">Twelve weeks, five open laboratories</p>
-        <h1>The experiment<br><em>answers back.</em></h1>
-        <p class="lede">Change one thing and the model answers. In the course, the measured figures stay closed until you seal a prediction.</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">Twelve weeks, five open laboratories</p>
+        <h1><span data-i18n="heroTitle">The experiment</span><br><em data-i18n="heroEm">answers back.</em></h1>
+        <p class="lede" data-i18n="heroLede">Change one thing and the model answers. In the course, the measured figures stay closed until you seal a prediction.</p>
         <p class="sky-live" id="sky-caption" aria-hidden="true"><span class="sky-dot"></span><span>A shell under gravity</span></p>
         <div class="btn-row">
-            <a class="btn btn-primary" href="/interactive-stem-lab/simulations/projectile.html">Start with motion</a>
-                            <a class="btn btn-ghost" href="/interactive-stem-lab/register.html">Create a free account</a>
+            <a class="btn btn-primary" href="/interactive-stem-lab/simulations/projectile.html" data-i18n="startMotion">Start with motion</a>
+                            <a class="btn btn-ghost" href="/interactive-stem-lab/register.html" data-i18n="createFree">Create a free account</a>
                     </div>
     </section>
 
     <section class="launcher" aria-label="Find a laboratory">
         <div class="launcher-bar">
             <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"></circle><path d="M12.5 12.5 17 17"></path></svg>
-            <label class="sr-only" for="lab-filter">Find a laboratory</label>
-            <input id="lab-filter" type="search" placeholder="Find a laboratory" autocomplete="off" enterkeyhint="search">
+            <label class="sr-only" for="lab-filter" data-i18n="findLab">Find a laboratory</label>
+            <input id="lab-filter" type="search" placeholder="Find a laboratory" data-i18n="findLab" autocomplete="off" enterkeyhint="search">
             <kbd aria-hidden="true">/</kbd>
         </div>
         <ul class="launcher-list">
@@ -148,7 +152,7 @@
                     </a>
                 </li>
                     </ul>
-        <p id="lab-empty" class="empty launcher-empty" hidden>No laboratory matches that.</p>
+        <p id="lab-empty" class="empty launcher-empty" hidden data-i18n="labEmpty">No laboratory matches that.</p>
     </section>
 </div>
 
@@ -191,88 +195,109 @@
     </section>
 
 <section class="proof" aria-label="What the bench includes">
-    <div><strong>12</strong><span>Course weeks, each with a band</span></div>
-    <div><strong>60</strong><span>Frames a second on the canvas</span></div>
-    <div><strong>1</strong><span>Bench for presets and run history</span></div>
-    <div><strong>0</strong><span>Account required to try a lab</span></div>
+    <div><strong>12</strong><span data-i18n="proofWeeks">Course weeks, each with a band</span></div>
+    <div><strong>60</strong><span data-i18n="proofFrames">Frames a second on the canvas</span></div>
+    <div><strong>1</strong><span data-i18n="proofBench">Bench for presets and run history</span></div>
+    <div><strong>0</strong><span data-i18n="proofAccount">Account required to try a lab</span></div>
+</section>
+
+<section class="instrument" aria-labelledby="who-title">
+    <div class="instrument-copy">
+        <h2 id="who-title">Who the bench is for</h2>
+        <p>A class where the number has to be written down before the bench shows it. Moving a slider until the figure looks right never asks whether the model was understood.</p>
+    </div>
+    <div class="instrument-grid">
+        <article>
+            <h3>The student</h3>
+            <p>Seals a prediction, runs the bench, and hands that sealed number to the class. A number typed after the mark does not replace the seal.</p>
+        </article>
+        <article>
+            <h3>The teacher</h3>
+            <p>Posts the twelve weeks, reads best and latest, asks for a revision, and exports the marks. The mark uses the sealed prediction.</p>
+        </article>
+        <article>
+            <h3>The guest</h3>
+            <p>Runs any bench with no account. Presets, run history, and class marks stay closed until someone signs in.</p>
+        </article>
+    </div>
 </section>
 
 <section class="spectacle" aria-labelledby="course-title">
     <div class="instrument-copy">
-        <h2 id="course-title">The mechanics course</h2>
-        <p>Twelve weeks on the six mechanics benches. Each week names a band the opening controls miss. The measured digits stay on the bench until a prediction is sealed.</p>
+        <h2 id="course-title" data-i18n="courseTitle">The mechanics course</h2>
+        <p data-i18n="courseIntro">Twelve weeks on the six mechanics benches. Each week names a band the opening controls miss. The measured digits stay on the bench until a prediction is sealed.</p>
     </div>
     <ol class="course-list">
                     <li>
                 <a href="/interactive-stem-lab/simulations/projectile.html?week=1">
-                    <span><strong>Week 1 · The throw</strong><span>Commit to what 35° and 55° do, then put the landing in the band. Band: 90 to 100 m.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 1 · The throw</strong><span lang="en">Commit to what 35° and 55° do, then put the landing in the band. Band: 90 to 100 m.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/projectile.html?week=2">
-                    <span><strong>Week 2 · A measured throw</strong><span>Predict the distance, then land between 100 m and 110 m. Band: 100 to 110 m.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 2 · A measured throw</strong><span lang="en">Predict the distance, then land between 100 m and 110 m. Band: 100 to 110 m.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/slope.html?week=3">
-                    <span><strong>Week 3 · Up the slope</strong><span>Land between 40 m and 50 m along the incline. Band: 40 to 50 m.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 3 · Up the slope</strong><span lang="en">Land between 40 m and 50 m along the incline. Band: 40 to 50 m.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/slope.html?week=4">
-                    <span><strong>Week 4 · Slope against flat ground</strong><span>Make the gap between the slope landing and the flat one fall between −8 m and −4 m. Band: -8 to -4 m.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 4 · Slope against flat ground</strong><span lang="en">Make the gap between the slope landing and the flat one fall between −8 m and −4 m. Band: -8 to -4 m.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/bounce.html?week=5">
-                    <span><strong>Week 5 · A springy bounce</strong><span>Bring the next apex between 1.5 m and 2.5 m. Band: 1.5 to 2.5 m.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 5 · A springy bounce</strong><span lang="en">Bring the next apex between 1.5 m and 2.5 m. Band: 1.5 to 2.5 m.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/bounce.html?week=6">
-                    <span><strong>Week 6 · A dead bounce</strong><span>Bring the second apex between 0.4 m and 0.6 m. Band: 0.4 to 0.6 m.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 6 · A dead bounce</strong><span lang="en">Bring the second apex between 0.4 m and 0.6 m. Band: 0.4 to 0.6 m.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/energy.html?week=7">
-                    <span><strong>Week 7 · The total</strong><span>Set a total between 20 J and 30 J. Band: 20 to 30 J.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 7 · The total</strong><span lang="en">Set a total between 20 J and 30 J. Band: 20 to 30 J.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/energy.html?week=8">
-                    <span><strong>Week 8 · The top of the toss</strong><span>Put the frictionless apex between 8 m and 10 m. Band: 8 to 10 m.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 8 · The top of the toss</strong><span lang="en">Put the frictionless apex between 8 m and 10 m. Band: 8 to 10 m.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/spring.html?week=9">
-                    <span><strong>Week 9 · One swing</strong><span>Make the period fall between 2.0 s and 2.5 s. Band: 2 to 2.5 s.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 9 · One swing</strong><span lang="en">Make the period fall between 2.0 s and 2.5 s. Band: 2 to 2.5 s.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/spring.html?week=10">
-                    <span><strong>Week 10 · A wider pull</strong><span>Store between 3 J and 5 J. Band: 3 to 5 J.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 10 · A wider pull</strong><span lang="en">Store between 3 J and 5 J. Band: 3 to 5 J.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/collision.html?week=11">
-                    <span><strong>Week 11 · An even exchange</strong><span>Send the second mass off between 3.5 m/s and 4.5 m/s. Band: 3.5 to 4.5 m/s.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 11 · An even exchange</strong><span lang="en">Send the second mass off between 3.5 m/s and 4.5 m/s. Band: 3.5 to 4.5 m/s.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
                     <li>
                 <a href="/interactive-stem-lab/simulations/collision.html?week=12">
-                    <span><strong>Week 12 · They stick</strong><span>Make the shared speed fall between 1.2 m/s and 1.6 m/s. Band: 1.2 to 1.6 m/s.</span></span>
-                    <span class="course-week">Open</span>
+                    <span><strong>Week 12 · They stick</strong><span lang="en">Make the shared speed fall between 1.2 m/s and 1.6 m/s. Band: 1.2 to 1.6 m/s.</span></span>
+                    <span class="course-week" data-i18n="courseOpen">Open</span>
                 </a>
             </li>
             </ol>
@@ -280,42 +305,42 @@
 
 <section class="spectacle" aria-labelledby="spectacle-title">
     <div class="instrument-copy">
-        <h2 id="spectacle-title">Start with a spectacle</h2>
-        <p>No account, and no formulas, required. Each one opens a laboratory and plays a single moment. The precise numbers stay beside the picture.</p>
+        <h2 id="spectacle-title" data-i18n="spectacleTitle">Start with a spectacle</h2>
+        <p data-i18n="spectacleLede">No account, and no formulas, required. Each one opens a laboratory and plays a single moment. The precise numbers stay beside the picture.</p>
     </div>
     <div class="spectacle-grid">
         <a class="spectacle-card" href="/interactive-stem-lab/simulations/projectile.html?demo=1">
-            <span class="lesson-kicker">Motion</span>
-            <strong>One throw, two worlds</strong>
-            <span>Earth, then the same throw on the Moon</span>
+            <span class="lesson-kicker" data-i18n="specMotionK">Motion</span>
+            <strong data-i18n="specMotionT">One throw, two worlds</strong>
+            <span data-i18n="specMotionD">Earth, then the same throw on the Moon</span>
         </a>
         <a class="spectacle-card" href="/interactive-stem-lab/simulations/orbital.html?demo=1">
-            <span class="lesson-kicker">Orbits</span>
-            <strong>Five worlds</strong>
-            <span>Each one misses the star on purpose</span>
+            <span class="lesson-kicker" data-i18n="specOrbitK">Orbits</span>
+            <strong data-i18n="specOrbitT">Five worlds</strong>
+            <span data-i18n="specOrbitD">Each one misses the star on purpose</span>
         </a>
         <a class="spectacle-card" href="/interactive-stem-lab/simulations/gas.html?demo=1">
-            <span class="lesson-kicker">Gas</span>
-            <strong>Cold, then hot</strong>
-            <span>The same particles, suddenly faster</span>
+            <span class="lesson-kicker" data-i18n="specGasK">Gas</span>
+            <strong data-i18n="specGasT">Cold, then hot</strong>
+            <span data-i18n="specGasD">The same particles, suddenly faster</span>
         </a>
         <a class="spectacle-card" href="/interactive-stem-lab/simulations/sort.html?demo=1">
-            <span class="lesson-kicker">Sort</span>
-            <strong>Order appears</strong>
-            <span>Bars walk into place, the way a contact list does</span>
+            <span class="lesson-kicker" data-i18n="specSortK">Sort</span>
+            <strong data-i18n="specSortT">Order appears</strong>
+            <span data-i18n="specSortD">Bars walk into place, the way a contact list does</span>
         </a>
         <a class="spectacle-card" href="/interactive-stem-lab/simulations/search.html?demo=1">
-            <span class="lesson-kicker">Search</span>
-            <strong>Half the row, gone</strong>
-            <span>Find one value without reading every cell</span>
+            <span class="lesson-kicker" data-i18n="specSearchK">Search</span>
+            <strong data-i18n="specSearchT">Half the row, gone</strong>
+            <span data-i18n="specSearchD">Find one value without reading every cell</span>
         </a>
     </div>
 </section>
 
 <section class="seen" aria-labelledby="seen-title">
     <div class="instrument-copy">
-        <h2 id="seen-title">What this device has noticed</h2>
-        <p>Kept in this browser only. A Show me is enough to leave a mark.</p>
+        <h2 id="seen-title" data-i18n="seenTitle">What this device has noticed</h2>
+        <p data-i18n="seenLede">Kept in this browser only. A Show me is enough to leave a mark.</p>
     </div>
     <ul class="seen-log" id="seen-log">
         <li class="empty">Nothing yet. Open any laboratory and press Show me.</li>
@@ -324,28 +349,28 @@
 
 <section class="seen" aria-labelledby="mission-title">
     <div class="instrument-copy">
-        <h2 id="mission-title">Missions this browser has finished</h2>
+        <h2 id="mission-title" data-i18n="missionTitle">Missions this browser has finished</h2>
         <p id="mission-count">Each laboratory holds three. They stay on this device until you clear its storage.</p>
     </div>
 </section>
 
 <section class="instrument">
     <div class="instrument-copy">
-        <h2>A bench, not a slideshow.</h2>
-        <p>Each laboratory is a model you can disturb. The readout beside it is the same quantity the picture is drawing, so the picture and the number cannot drift apart.</p>
+        <h2 data-i18n="benchTitle">A bench, not a slideshow.</h2>
+        <p data-i18n="benchLede">Each laboratory is a model you can disturb. The readout beside it is the same quantity the picture is drawing, so the picture and the number cannot drift apart.</p>
     </div>
     <div class="instrument-grid">
         <article>
-            <h3>Change one variable</h3>
-            <p>Angle, star mass, temperature, or the algorithm. Everything else on the bench stays still so you can see what that one change did.</p>
+            <h3 data-i18n="changeTitle">Change one variable</h3>
+            <p data-i18n="changeBody">Angle, star mass, temperature, or the algorithm. Everything else on the bench stays still so you can see what that one change did.</p>
         </article>
         <article>
-            <h3>Watch the model</h3>
-            <p>A parabola, an orbit, a chamber of particles, or a row of bars. Color means a specific action: comparing, swapping, eliminating, or found.</p>
+            <h3 data-i18n="watchTitle">Watch the model</h3>
+            <p data-i18n="watchBody">A parabola, an orbit, a chamber of particles, or a row of bars. Color means a specific action: comparing, swapping, eliminating, or found.</p>
         </article>
         <article>
-            <h3>Keep the setup</h3>
-            <p>Sign in when you want the sliders back tomorrow. Guests can run every laboratory without an account.</p>
+            <h3 data-i18n="keepTitle">Keep the setup</h3>
+            <p data-i18n="keepBody">Sign in when you want the sliders back tomorrow. Guests can run every laboratory without an account.</p>
         </article>
     </div>
 </section>
@@ -353,41 +378,116 @@
 <footer class="site-footer">
     <div class="wrap footer-inner">
         <p>Interactive STEM Lab · 2026</p>
-        <nav aria-label="Legal">
-            <button class="linkish" type="button" id="save-offline">Save for offline</button>
-            <a href="/interactive-stem-lab/privacy.html">Privacy</a>
-            <a href="/interactive-stem-lab/terms.html">Terms</a>
-            <a href="/interactive-stem-lab/health.html">Status</a>
+        <nav aria-label="Legal" data-i18n-aria="legalNav">
+            <button class="linkish" type="button" id="save-offline" data-i18n="saveOffline">Save for offline</button>
+            <a href="/interactive-stem-lab/privacy.html" data-i18n="privacy">Privacy</a>
+            <a href="/interactive-stem-lab/terms.html" data-i18n="terms">Terms</a>
+            <a href="/interactive-stem-lab/health.html" data-i18n="statusLink">Status</a>
         </nav>
     </div>
 </footer>
+<dialog id="access-dialog" class="access-dialog" aria-labelledby="access-title">
+    <form id="access-form" class="access-card" method="dialog">
+        <div class="access-head">
+            <h2 id="access-title" data-i18n="accessTitle">Access and language</h2>
+            <button class="btn btn-ghost btn-small" type="submit" data-i18n="close">Close</button>
+        </div>
+        <p class="hint" data-i18n="accessLead">These choices stay on this browser. The laboratories, seals, and marks stay the same.</p>
+        <label><span data-i18n="language">Language</span>
+            <select name="lang" id="access-lang">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+            </select>
+        </label>
+        <label><span data-i18n="textSize">Text size</span>
+            <select name="text">
+                <option value="0" data-i18n="optionDefault">Default</option>
+                <option value="1" data-i18n="optionLarge">Large</option>
+                <option value="2" data-i18n="optionLarger">Larger</option>
+                <option value="3" data-i18n="optionLargest">Largest</option>
+            </select>
+        </label>
+        <label><span data-i18n="contrast">Contrast</span>
+            <select name="contrast">
+                <option value="0" data-i18n="optionDefault">Default</option>
+                <option value="1" data-i18n="optionHigher">Higher</option>
+            </select>
+        </label>
+        <label><span data-i18n="typeface">Typeface</span>
+            <select name="readable">
+                <option value="0" data-i18n="optionDefault">Default</option>
+                <option value="1" data-i18n="optionReadable">Readable</option>
+            </select>
+        </label>
+        <label><span data-i18n="links">Links</span>
+            <select name="underline">
+                <option value="0" data-i18n="optionDefault">Default</option>
+                <option value="1" data-i18n="optionUnderlined">Underlined</option>
+            </select>
+        </label>
+        <label><span data-i18n="targets">Targets</span>
+            <select name="targets">
+                <option value="0" data-i18n="optionDefault">Default</option>
+                <option value="1" data-i18n="optionBigger">Larger</option>
+            </select>
+        </label>
+        <label><span data-i18n="readout">Number readout</span>
+            <select name="readout">
+                <option value="0" data-i18n="optionScreen">Screen reader</option>
+                <option value="1" data-i18n="optionVisible">Visible too</option>
+            </select>
+        </label>
+        <label><span data-i18n="motion">Motion</span>
+            <select name="motion" id="access-motion">
+                <option value="system" data-i18n="optionSystem">Match this device</option>
+                <option value="reduce" data-i18n="optionReduce">Reduce</option>
+                <option value="allow" data-i18n="optionAllow">Allow the canvases</option>
+            </select>
+        </label>
+        <label><span data-i18n="customary">Units beside the metres</span>
+            <select name="customary">
+                <option value="0" data-i18n="optionOff">Off</option>
+                <option value="1" data-i18n="optionBeside">Yes, beside the metres</option>
+            </select>
+        </label>
+        <p class="hint" data-i18n="accessCourse">Course wording and marked numbers stay in English and metres, so a sealed check means the same thing in every language.</p>
+        <p class="hint" data-i18n="accessMotionNote">Canvas motion applies when the page loads.</p>
+        <p class="hint" data-i18n="shortcutHint">Alt+A opens this panel. Ctrl+K opens commands.</p>
+        <div class="btn-row">
+            <button class="btn btn-ghost" type="button" id="access-note" data-i18n="copyNote">Copy a plain note</button>
+            <button class="btn btn-ghost" type="button" id="access-reset" data-i18n="resetAccess">Reset</button>
+        </div>
+    </form>
+</dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <aside class="consent" id="consent" aria-labelledby="consent-title">
         <form id="consent-form" method="post" action="/interactive-stem-lab/api/consent.html">
-            <input type="hidden" name="_csrf" value="48937f40bf763cd17559a4a8b9b2380387089afd16703632ee72354bffde91c3">            <div class="consent-copy">
-                <h2 id="consent-title">Cookies and privacy</h2>
-                <p>Necessary cookies keep you signed in and protect forms. Preferences and analytics stay off unless you allow them. This build does not load third-party trackers.</p>
+            <input type="hidden" name="_csrf" value="021e978394f483068c191d3ae57835cb7a6f932aac7e2fa60460e2d64749b018">            <div class="consent-copy">
+                <h2 id="consent-title" data-i18n="consentTitle">Cookies and privacy</h2>
+                <p data-i18n="consentBody">Necessary cookies keep you signed in and protect forms. Preferences and analytics stay off unless you allow them. This build does not load third-party trackers.</p>
             </div>
             <div class="consent-actions">
-                <button class="btn btn-primary" type="submit" name="choice" value="all">Accept all</button>
-                <button class="btn btn-ghost" type="submit" name="choice" value="necessary">Necessary only</button>
+                <button class="btn btn-primary" type="submit" name="choice" value="all" data-i18n="acceptAll">Accept all</button>
+                <button class="btn btn-ghost" type="submit" name="choice" value="necessary" data-i18n="necessaryOnly">Necessary only</button>
             </div>
             <details class="consent-custom">
-                <summary>Customize</summary>
+                <summary data-i18n="customize">Customize</summary>
                 <fieldset>
                     <legend class="sr-only">Optional cookies</legend>
-                    <label class="check"><input type="checkbox" name="preferences" value="1"> Remember lab display preferences</label>
-                    <label class="check"><input type="checkbox" name="analytics" value="1"> Allow anonymous usage metrics</label>
-                    <button class="btn btn-ghost" type="submit" name="choice" value="custom">Save choices</button>
+                    <label class="check"><input type="checkbox" name="preferences" value="1"> <span data-i18n="rememberPrefs">Remember lab display preferences</span></label>
+                    <label class="check"><input type="checkbox" name="analytics" value="1"> <span data-i18n="allowMetrics">Allow anonymous usage metrics</span></label>
+                    <button class="btn btn-ghost" type="submit" name="choice" value="custom" data-i18n="saveChoices">Save choices</button>
                 </fieldset>
             </details>
         </form>
     </aside>
-<script src="/interactive-stem-lab/assets/js/core.js?v=1796493455" defer></script>
-<script src="/interactive-stem-lab/assets/js/motion.js?v=1796386854" defer></script>
-<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796492144" defer></script>
-            <script src="/interactive-stem-lab/assets/js/sky.js?v=1796387069" defer></script>
-                <script src="/interactive-stem-lab/assets/js/home.js?v=1796390984" defer></script>
-    <script src="/interactive-stem-lab/assets/js/tutorial.js?v=1796492180" defer></script>
+<script src="/interactive-stem-lab/assets/js/access.js?v=1796505057" defer></script>
+<script src="/interactive-stem-lab/assets/js/core.js?v=1796504706" defer></script>
+<script src="/interactive-stem-lab/assets/js/motion.js?v=1796504708" defer></script>
+<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796504925" defer></script>
+            <script src="/interactive-stem-lab/assets/js/sky.js?v=1796504724" defer></script>
+                <script src="/interactive-stem-lab/assets/js/home.js?v=1796504708" defer></script>
+    <script src="/interactive-stem-lab/assets/js/tutorial.js?v=1796504709" defer></script>
 </body>
 </html>
