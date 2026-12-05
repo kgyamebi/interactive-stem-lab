@@ -1960,7 +1960,7 @@
         if (Number.isFinite(reading)) {
             query.push("shown=" + encodeURIComponent(reading.toFixed(6)));
         }
-        return window.location.origin + "/verify.php?" + query.join("&");
+        return window.location.origin + "/interactive-stem-lab/verify.html?" + query.join("&");
     }
 
     function downloadCard() {
@@ -2224,7 +2224,7 @@
             }
             if (assignment.code) {
                 var link = document.createElement("a");
-                link.href = "/room.php?code=" + encodeURIComponent(assignment.code);
+                link.href = "/interactive-stem-lab/room.html?code=" + encodeURIComponent(assignment.code);
                 link.textContent = " Open the board";
                 task.appendChild(link);
             }
@@ -2564,14 +2564,14 @@
                 { label: "Gas", hint: "Ideal gas laboratory", run: function () { window.location.href = "/interactive-stem-lab/simulations/gas.html"; } },
                 { label: "Sort", hint: "Sorting laboratory", run: function () { window.location.href = "/interactive-stem-lab/simulations/sort.html"; } },
                 { label: "Search", hint: "Search laboratory", run: function () { window.location.href = "/interactive-stem-lab/simulations/search.html"; } },
-                { label: "Home", hint: "Spectacles and what this device noticed", run: function () { window.location.href = "/"; } },
+                { label: "Home", hint: "Spectacles and what this device noticed", run: function () { window.location.href = "/interactive-stem-lab/"; } },
                 { label: "Course", hint: "Six mechanics stations", run: function () { window.location.href = "/interactive-stem-lab/course.html"; } },
                 { label: "Slope", hint: "Range on an incline", run: function () { window.location.href = "/interactive-stem-lab/simulations/slope.html"; } },
                 { label: "Bounce", hint: "The next apex", run: function () { window.location.href = "/interactive-stem-lab/simulations/bounce.html"; } },
                 { label: "Energy", hint: "Kinetic and potential", run: function () { window.location.href = "/interactive-stem-lab/simulations/energy.html"; } },
                 { label: "Spring", hint: "One oscillation", run: function () { window.location.href = "/interactive-stem-lab/simulations/spring.html"; } },
                 { label: "Collision", hint: "Two masses on a line", run: function () { window.location.href = "/interactive-stem-lab/simulations/collision.html"; } },
-                { label: "Class", hint: "Join codes and hand-ins", run: function () { window.location.href = "/class.php"; } }
+                { label: "Class", hint: "Join codes and hand-ins", run: function () { window.location.href = "/interactive-stem-lab/login.html"; } }
             ];
             var show = document.getElementById("show-me");
             if (show) {
