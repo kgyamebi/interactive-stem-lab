@@ -16,8 +16,9 @@
     <meta property="og:image" content="https://kgyamebi.github.io/interactive-stem-lab/assets/og.svg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="/interactive-stem-lab/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796391952">
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796478194">
     <link rel="stylesheet" href="/interactive-stem-lab/assets/css/tutorial.css?v=1796385799">
+            <meta name="csrf-token" content="8df3cc40668d2e0586f5856e5de7356a9a5c918c4a26b8c062e193932fa74d23">
     </head>
 <body class="site" data-auth="0">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -40,7 +41,8 @@
                                             <a href="/interactive-stem-lab/simulations/gas.html">Gas</a>
                                             <a href="/interactive-stem-lab/simulations/sort.html">Sort</a>
                                             <a href="/interactive-stem-lab/simulations/search.html">Search</a>
-                                    </div>
+                                        <a href="/interactive-stem-lab/course.html">Course</a>
+                </div>
                 <details class="nav-details nav-details-compact">
                     <summary>Labs</summary>
                     <div class="nav-menu">
@@ -49,8 +51,13 @@
                                                     <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
                                                     <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
                                                     <a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a>
-                                            </div>
+                                                <a href="/interactive-stem-lab/course.html">Mechanics course</a>
+                    </div>
                 </details>
+                <div class="door-switch" role="group" aria-label="How much detail">
+                    <button class="door-btn" type="button" id="door-play" aria-pressed="false">Play</button>
+                    <button class="door-btn" type="button" id="door-course" aria-pressed="true">Course</button>
+                </div>
                 <button class="tour-replay" type="button" id="command-open" aria-haspopup="dialog">
                     <span>Commands</span>
                 </button>
@@ -66,19 +73,36 @@
 </header>
 <main id="main" class="wrap">
         <noscript>
-        <p class="noscript">Simulations use JavaScript for animation. This public copy runs the laboratories in the browser.</p>
+        <p class="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
     </noscript>
     <section class="auth-card">
     <p class="eyebrow">Student account</p>
     <h1>Create your bench</h1>
-    <p class="lede">Creating an account needs the full application. On this public site you can still run every laboratory, pin a result, and keep notes in this browser.</p>
-    <p class="hint"><a href="https://github.com/kgyamebi/interactive-stem-lab-app">Open the full application on GitHub</a>. Or <a href="/interactive-stem-lab/simulations/projectile.html">open projectile motion</a>.</p>
+    <p class="lede">A student account can save presets and keep a history of simulation runs.</p>
+        <form method="post" action="/interactive-stem-lab/register.html" novalidate>
+        <input type="hidden" name="_csrf" value="8df3cc40668d2e0586f5856e5de7356a9a5c918c4a26b8c062e193932fa74d23">        <div class="hp" aria-hidden="true">
+            <label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <label for="display_name">Display name</label>
+        <input id="display_name" name="display_name" type="text" autocomplete="nickname" required maxlength="80" value="">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required spellcheck="false" value="">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="255" value="">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required>
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
+    <p class="hint">Already registered? <a href="/interactive-stem-lab/login.html">Log in</a>.</p>
 </section>
 </main>
 <footer class="site-footer">
     <div class="wrap footer-inner">
         <p>Interactive STEM Lab · 2026</p>
         <nav aria-label="Legal">
+            <button class="linkish" type="button" id="save-offline">Save for offline</button>
             <a href="/interactive-stem-lab/privacy.html">Privacy</a>
             <a href="/interactive-stem-lab/terms.html">Terms</a>
             <a href="/interactive-stem-lab/health.html">Status</a>
@@ -88,7 +112,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <aside class="consent" id="consent" aria-labelledby="consent-title">
         <form id="consent-form" method="post" action="/interactive-stem-lab/api/consent.html">
-            <div class="consent-copy">
+            <input type="hidden" name="_csrf" value="8df3cc40668d2e0586f5856e5de7356a9a5c918c4a26b8c062e193932fa74d23">            <div class="consent-copy">
                 <h2 id="consent-title">Cookies and privacy</h2>
                 <p>Necessary cookies keep you signed in and protect forms. Preferences and analytics stay off unless you allow them. This build does not load third-party trackers.</p>
             </div>
@@ -107,9 +131,9 @@
             </details>
         </form>
     </aside>
-<script src="/interactive-stem-lab/assets/js/core.js?v=1796393600" defer></script>
+<script src="/interactive-stem-lab/assets/js/core.js?v=1796416386" defer></script>
 <script src="/interactive-stem-lab/assets/js/motion.js?v=1796386854" defer></script>
-<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796391520" defer></script>
+<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796480036" defer></script>
 <script src="/interactive-stem-lab/assets/js/tutorial.js?v=1796389482" defer></script>
 </body>
 </html>

@@ -16,8 +16,9 @@
     <meta property="og:image" content="https://kgyamebi.github.io/interactive-stem-lab/assets/og.svg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="/interactive-stem-lab/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796391952">
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796478194">
     <link rel="stylesheet" href="/interactive-stem-lab/assets/css/tutorial.css?v=1796385799">
+            <meta name="csrf-token" content="d9f91166dde8cc0fe006c537131a726c1ee60bdc5941df99c3ecbc8478b1bb83">
     </head>
 <body class="site page-lab" data-auth="0" data-lab="search">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -40,7 +41,8 @@
                                             <a href="/interactive-stem-lab/simulations/gas.html">Gas</a>
                                             <a href="/interactive-stem-lab/simulations/sort.html">Sort</a>
                                             <a href="/interactive-stem-lab/simulations/search.html" aria-current="page">Search</a>
-                                    </div>
+                                        <a href="/interactive-stem-lab/course.html">Course</a>
+                </div>
                 <details class="nav-details nav-details-compact">
                     <summary>Labs</summary>
                     <div class="nav-menu">
@@ -49,8 +51,13 @@
                                                     <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
                                                     <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
                                                     <a href="/interactive-stem-lab/simulations/search.html" aria-current="page">Search Visualizer</a>
-                                            </div>
+                                                <a href="/interactive-stem-lab/course.html">Mechanics course</a>
+                    </div>
                 </details>
+                <div class="door-switch" role="group" aria-label="How much detail">
+                    <button class="door-btn" type="button" id="door-play" aria-pressed="false">Play</button>
+                    <button class="door-btn" type="button" id="door-course" aria-pressed="true">Course</button>
+                </div>
                 <button class="tour-replay" type="button" id="command-open" aria-haspopup="dialog">
                     <span>Commands</span>
                 </button>
@@ -66,7 +73,7 @@
 </header>
 <main id="main" class="wrap">
         <noscript>
-        <p class="noscript">Simulations use JavaScript for animation. This public copy runs the laboratories in the browser.</p>
+        <p class="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
     </noscript>
     <article class="lab-page">
     <header class="lab-head">
@@ -94,11 +101,18 @@
         <p class="wonder-kicker">In plain words</p>
         <span class="wonder-actions">
             <button class="btn btn-ghost btn-small" type="button" id="copy-link">Copy link</button>
+            <button class="btn btn-ghost btn-small" type="button" id="share-card">Card</button>
             <button class="btn btn-primary btn-small" type="button" id="show-me">Show me</button>
         </span>
     </div>
     <p class="wonder-plain" id="plain">Pick a target, or press Show me and watch half the row disappear at a time.</p>
     <p class="wonder-why">This is how you find a word in a dictionary without reading every page.</p>
+        <p class="hint" id="model-limit">The count is checks on this row and this target. Binary search halves a sorted row. It does not apply to an unsorted one.</p>        <p class="hint" id="model-break" data-plain="Binary search on the unsorted row 3, 1, 4, 2 does not find 2. Linear search finds it. The halving rule needs a sorted row.">Binary search on the unsorted row 3, 1, 4, 2 does not find 2. Linear search finds it. The halving rule needs a sorted row.</p>    <p class="bench-mark is-wait" id="bench-mark">The check starts with the first reading.</p>
+    <div class="class-bar" id="class-bar" hidden>
+        <p id="class-task"></p>
+        <p class="outbox-state" id="outbox-state" hidden>Saved locally — syncing when online.</p>
+        <button class="btn btn-primary btn-small" type="button" id="hand-in" disabled>Hand in</button>
+    </div>
     <div class="field" id="field">
         <div class="wonder-bar">
             <p class="wonder-kicker">Field notes</p>
@@ -107,12 +121,26 @@
                 <button class="btn btn-ghost btn-small" type="button" id="download-report">Report</button>
             </span>
         </div>
+        <div id="idea-box" hidden>
+            <p class="hint" id="idea-prompt"></p>
+            <div class="btn-row" id="idea-options"></div>
+        </div>
         <label for="predict">Predict before you run</label>
         <input id="predict" type="number" step="any" inputmode="decimal">
+        <div class="btn-row">
+            <button class="btn btn-primary btn-small" type="button" id="seal-prediction">Seal prediction</button>
+        </div>
         <p class="hint" id="predict-hint"></p>
-        <p class="field-score" id="predict-score">The difference appears after the run.</p>
+        <p class="field-score" id="predict-score">Seal a prediction to open the mark.</p>
+        <p class="field-score" id="diagnosis"></p>
         <p class="field-pin" id="pin-readout">Nothing pinned yet. Finish a run, then pin it to measure the next one against it.</p>
         <p class="field-sense" id="sensitivity"></p>
+        <div class="ledger" id="ledger">
+            <p class="wonder-kicker">Notebook</p>
+            <p class="ledger-verdict" id="ledger-verdict">The independent check appears with the first reading.</p>
+            <p class="ledger-detail" id="ledger-detail"></p>
+            <p class="ledger-assume" id="ledger-assume"></p>
+        </div>
         <ol class="missions" id="missions"></ol>
     </div>
     <div class="trials">
@@ -123,6 +151,9 @@
         <ol class="trial-log" id="trial-log"></ol>
     </div>
 </section>
+<div class="pause-screen" id="pause-screen" hidden role="status" aria-live="assertive">
+    <p>Paused by the instructor.</p>
+</div>
         </div>
         <aside class="panel" aria-label="Search controls">
             <div class="control">
@@ -150,6 +181,10 @@
                 <button class="btn btn-ghost" type="button" id="pause">Pause</button>
                 <button class="btn btn-ghost" type="button" id="step">Step</button>
             </div>
+            <div class="control">
+                <div class="control-label"><label for="sample-seed">Sample seed</label><output id="seed-out" for="sample-seed">1</output></div>
+                <input id="sample-seed" type="number" min="1" max="4294967295" step="1" value="1">
+            </div>
             <div class="btn-row">
                 <button class="btn btn-ghost" type="button" id="new-array">New array</button>
             </div>
@@ -158,7 +193,7 @@
                 <div><dt>Target</dt><dd id="stat-target">24</dd></div>
                 <div><dt>Status</dt><dd id="stat-status">Ready</dd></div>
             </dl>
-            <p class="hint">Click a bar to use its value as the target. A number that is not in the row shows a full miss.</p>
+            <p class="hint">Click a bar to use its value as the target. A number that is not in the row shows a full miss. The seed redraws this row, and the notebook checks the result with its own scan.</p>
             <section class="preset-box" aria-labelledby="preset-heading">
     <h2 id="preset-heading">Bench notes</h2>
     <p class="hint">Sign in to store presets and run history.</p>
@@ -187,6 +222,7 @@
     <div class="wrap footer-inner">
         <p>Interactive STEM Lab · 2026</p>
         <nav aria-label="Legal">
+            <button class="linkish" type="button" id="save-offline">Save for offline</button>
             <a href="/interactive-stem-lab/privacy.html">Privacy</a>
             <a href="/interactive-stem-lab/terms.html">Terms</a>
             <a href="/interactive-stem-lab/health.html">Status</a>
@@ -196,7 +232,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <aside class="consent" id="consent" aria-labelledby="consent-title">
         <form id="consent-form" method="post" action="/interactive-stem-lab/api/consent.html">
-            <div class="consent-copy">
+            <input type="hidden" name="_csrf" value="d9f91166dde8cc0fe006c537131a726c1ee60bdc5941df99c3ecbc8478b1bb83">            <div class="consent-copy">
                 <h2 id="consent-title">Cookies and privacy</h2>
                 <p>Necessary cookies keep you signed in and protect forms. Preferences and analytics stay off unless you allow them. This build does not load third-party trackers.</p>
             </div>
@@ -215,11 +251,11 @@
             </details>
         </form>
     </aside>
-<script src="/interactive-stem-lab/assets/js/core.js?v=1796393600" defer></script>
+<script src="/interactive-stem-lab/assets/js/core.js?v=1796416386" defer></script>
 <script src="/interactive-stem-lab/assets/js/motion.js?v=1796386854" defer></script>
-<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796391520" defer></script>
+<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796480036" defer></script>
             <script src="/interactive-stem-lab/assets/js/bars.js?v=1795977364" defer></script>
-                <script src="/interactive-stem-lab/assets/js/sim-search.js?v=1796391529" defer></script>
+                <script src="/interactive-stem-lab/assets/js/sim-search.js?v=1796404909" defer></script>
     <script src="/interactive-stem-lab/assets/js/tutorial.js?v=1796389482" defer></script>
 </body>
 </html>

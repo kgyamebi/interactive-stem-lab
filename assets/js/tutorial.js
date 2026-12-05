@@ -114,8 +114,8 @@
 
     function homeSteps() {
         var account = signedIn()
-            ? document.querySelector('.hero-center a[href="/interactive-stem-lab/dashboard.html"]')
-            : document.querySelector('.hero-center a[href="/interactive-stem-lab/register.html"]');
+            ? document.querySelector('.hero-center a[href="/dashboard.php"]')
+            : document.querySelector('.hero-center a[href="/register.php"]');
         var last = signedIn()
             ? {
                 title: "Your bench",
@@ -676,7 +676,7 @@
             replay.addEventListener("click", function () {
                 var id = surfaceId();
                 if (!id) {
-                    window.location.href = "/interactive-stem-lab/?tour=1";
+                    window.location.href = "/?tour=1";
                     return;
                 }
                 whenClear(function () { start(id); });

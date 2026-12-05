@@ -16,8 +16,9 @@
     <meta property="og:image" content="https://kgyamebi.github.io/interactive-stem-lab/assets/og.svg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="/interactive-stem-lab/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796391952">
+    <link rel="stylesheet" href="/interactive-stem-lab/assets/css/app.css?v=1796478194">
     <link rel="stylesheet" href="/interactive-stem-lab/assets/css/tutorial.css?v=1796385799">
+            <meta name="csrf-token" content="ce0fa1ed6eb5aaf24954e7072d9bea640b2ab623b032167d79888b67a196b723">
     </head>
 <body class="site home" data-auth="0">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -40,7 +41,8 @@
                                             <a href="/interactive-stem-lab/simulations/gas.html">Gas</a>
                                             <a href="/interactive-stem-lab/simulations/sort.html">Sort</a>
                                             <a href="/interactive-stem-lab/simulations/search.html">Search</a>
-                                    </div>
+                                        <a href="/interactive-stem-lab/course.html">Course</a>
+                </div>
                 <details class="nav-details nav-details-compact">
                     <summary>Labs</summary>
                     <div class="nav-menu">
@@ -49,8 +51,13 @@
                                                     <a href="/interactive-stem-lab/simulations/gas.html">Ideal Gas Law</a>
                                                     <a href="/interactive-stem-lab/simulations/sort.html">Sorting Visualizer</a>
                                                     <a href="/interactive-stem-lab/simulations/search.html">Search Visualizer</a>
-                                            </div>
+                                                <a href="/interactive-stem-lab/course.html">Mechanics course</a>
+                    </div>
                 </details>
+                <div class="door-switch" role="group" aria-label="How much detail">
+                    <button class="door-btn" type="button" id="door-play" aria-pressed="false">Play</button>
+                    <button class="door-btn" type="button" id="door-course" aria-pressed="true">Course</button>
+                </div>
                 <button class="tour-replay" type="button" id="command-open" aria-haspopup="dialog">
                     <span>Commands</span>
                 </button>
@@ -66,7 +73,7 @@
 </header>
 <main id="main" class="wrap">
         <noscript>
-        <p class="noscript">Simulations use JavaScript for animation. This public copy runs the laboratories in the browser.</p>
+        <p class="noscript">Simulations use JavaScript for animation. Sign-in, registration, and consent forms on these pages still work without it.</p>
     </noscript>
     <div class="home-stage">
     <canvas id="sky" class="sky" aria-hidden="true"></canvas>
@@ -190,6 +197,87 @@
     <div><strong>0</strong><span>Account required to try a lab</span></div>
 </section>
 
+<section class="spectacle" aria-labelledby="course-title">
+    <div class="instrument-copy">
+        <h2 id="course-title">The mechanics course</h2>
+        <p>Twelve weeks on the six mechanics benches. Each week names a band the opening controls miss. The measured digits stay on the bench until a prediction is sealed.</p>
+    </div>
+    <ol class="course-list">
+                    <li>
+                <a href="/interactive-stem-lab/simulations/projectile.html?week=1">
+                    <span><strong>Week 1 · The throw</strong><span>Commit to what 35° and 55° do, then put the landing in the band. Band: 90 to 100 m.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/projectile.html?week=2">
+                    <span><strong>Week 2 · A measured throw</strong><span>Predict the distance, then land between 100 m and 110 m. Band: 100 to 110 m.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/slope.html?week=3">
+                    <span><strong>Week 3 · Up the slope</strong><span>Land between 40 m and 50 m along the incline. Band: 40 to 50 m.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/slope.html?week=4">
+                    <span><strong>Week 4 · Slope against flat ground</strong><span>Make the gap between the slope landing and the flat one fall between −8 m and −4 m. Band: -8 to -4 m.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/bounce.html?week=5">
+                    <span><strong>Week 5 · A springy bounce</strong><span>Bring the next apex between 1.5 m and 2.5 m. Band: 1.5 to 2.5 m.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/bounce.html?week=6">
+                    <span><strong>Week 6 · A dead bounce</strong><span>Bring the second apex between 0.4 m and 0.6 m. Band: 0.4 to 0.6 m.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/energy.html?week=7">
+                    <span><strong>Week 7 · The total</strong><span>Set a total between 20 J and 30 J. Band: 20 to 30 J.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/energy.html?week=8">
+                    <span><strong>Week 8 · The top of the toss</strong><span>Put the frictionless apex between 8 m and 10 m. Band: 8 to 10 m.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/spring.html?week=9">
+                    <span><strong>Week 9 · One swing</strong><span>Make the period fall between 2.0 s and 2.5 s. Band: 2 to 2.5 s.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/spring.html?week=10">
+                    <span><strong>Week 10 · A wider pull</strong><span>Store between 3 J and 5 J without treating the period as the mark. Band: 3 to 5 J.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/collision.html?week=11">
+                    <span><strong>Week 11 · An even exchange</strong><span>Send the second mass off between 3.5 m/s and 4.5 m/s. Band: 3.5 to 4.5 m/s.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+                    <li>
+                <a href="/interactive-stem-lab/simulations/collision.html?week=12">
+                    <span><strong>Week 12 · They stick</strong><span>Make the shared speed fall between 1.2 m/s and 1.6 m/s. Band: 1.2 to 1.6 m/s.</span></span>
+                    <span class="course-week">Open</span>
+                </a>
+            </li>
+            </ol>
+</section>
+
 <section class="spectacle" aria-labelledby="spectacle-title">
     <div class="instrument-copy">
         <h2 id="spectacle-title">Start with a spectacle</h2>
@@ -266,6 +354,7 @@
     <div class="wrap footer-inner">
         <p>Interactive STEM Lab · 2026</p>
         <nav aria-label="Legal">
+            <button class="linkish" type="button" id="save-offline">Save for offline</button>
             <a href="/interactive-stem-lab/privacy.html">Privacy</a>
             <a href="/interactive-stem-lab/terms.html">Terms</a>
             <a href="/interactive-stem-lab/health.html">Status</a>
@@ -275,7 +364,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <aside class="consent" id="consent" aria-labelledby="consent-title">
         <form id="consent-form" method="post" action="/interactive-stem-lab/api/consent.html">
-            <div class="consent-copy">
+            <input type="hidden" name="_csrf" value="ce0fa1ed6eb5aaf24954e7072d9bea640b2ab623b032167d79888b67a196b723">            <div class="consent-copy">
                 <h2 id="consent-title">Cookies and privacy</h2>
                 <p>Necessary cookies keep you signed in and protect forms. Preferences and analytics stay off unless you allow them. This build does not load third-party trackers.</p>
             </div>
@@ -294,9 +383,9 @@
             </details>
         </form>
     </aside>
-<script src="/interactive-stem-lab/assets/js/core.js?v=1796393600" defer></script>
+<script src="/interactive-stem-lab/assets/js/core.js?v=1796416386" defer></script>
 <script src="/interactive-stem-lab/assets/js/motion.js?v=1796386854" defer></script>
-<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796391520" defer></script>
+<script src="/interactive-stem-lab/assets/js/wonder.js?v=1796480036" defer></script>
             <script src="/interactive-stem-lab/assets/js/sky.js?v=1796387069" defer></script>
                 <script src="/interactive-stem-lab/assets/js/home.js?v=1796390984" defer></script>
     <script src="/interactive-stem-lab/assets/js/tutorial.js?v=1796389482" defer></script>
